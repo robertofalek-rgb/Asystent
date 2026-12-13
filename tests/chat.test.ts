@@ -5,6 +5,7 @@ import worker from "../src/index";
 function makeEnv(): Env {
   return {
     OPENAI_API_KEY: "test-key",
+    ASTRA_API_TOKEN: "test-api-token",
     OPENAI_MODEL: "test-model",
     WORKERS_AI_MODEL: "test-classifier",
     AI: {
@@ -25,11 +26,26 @@ describe("ASTRA API", () => {
     const env = makeEnv();
     const response = await worker.fetch(new Request("https://astra.test/api/chat", {
       method: "POST",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+        authorization: "Bearer test-api-token"
+      },
       body: JSON.stringify({ messages: [] })
     }), env);
 
     expect(response.status).toBe(400);
+    expect(env.AI.run).not.toHaveBeenCalled();
+  });
+
+  it("rejects unauthenticated chat requests before calling providers", async () => {
+    const env = makeEnv();
+    const response = await worker.fetch(new Request("https://astra.test/api/chat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
+    }), env);
+
+    expect(response.status).toBe(401);
     expect(env.AI.run).not.toHaveBeenCalled();
   });
 
@@ -42,7 +58,10 @@ describe("ASTRA API", () => {
     try {
       const response = await worker.fetch(new Request("https://astra.test/api/chat", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          authorization: "Bearer test-api-token"
+        },
         body: JSON.stringify({ messages: [{ role: "user", content: "Hello" }] })
       }), env);
 

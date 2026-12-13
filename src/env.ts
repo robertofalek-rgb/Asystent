@@ -1,5 +1,6 @@
 export interface Env {
   OPENAI_API_KEY: string;
+  ASTRA_API_TOKEN: string;
   OPENAI_MODEL: string;
   WORKERS_AI_MODEL: string;
   AI: {
