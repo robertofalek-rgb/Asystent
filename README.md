@@ -49,3 +49,24 @@ Następnie wdrażaj przez `npm run deploy`. Model OpenAI i model Workers AI są 
 - `src/utils` — wspólna obsługa błędów
 
 Uruchamianie testów: `npm test`.
+
+## Plan dostępu
+
+Proponowane warianty dla użytkowników Astry:
+
+| Plan | Zakres |
+| --- | --- |
+| Free | Ograniczony dostęp |
+| Standard | Codzienne korzystanie |
+| Premium | Rozszerzone możliwości |
+
+## Etap 8. Uruchomienie
+
+Cel: wypuścić Astrę do pierwszych użytkowników.
+
+- [ ] Testy działania
+- [ ] Testy bezpieczeństwa
+- [ ] Testy pamięci
+- [ ] Testy głosu
+- [ ] Uruchomienie wersji beta
+- [ ] Zbieranie opinii i poprawianie produktu
