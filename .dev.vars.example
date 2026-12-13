@@ -1,0 +1,2 @@
+# Skopiuj do .dev.vars i wstaw klucz lokalnie.
+OPENAI_API_KEY=replace-with-your-openai-api-key

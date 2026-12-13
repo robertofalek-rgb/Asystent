@@ -1,0 +1,10 @@
+name = "astra-assistant"
+main = "src/index.ts"
+compatibility_date = "2026-12-13"
+
+[ai]
+binding = "AI"
+
+[vars]
+OPENAI_MODEL = "gpt-4o-mini"
+WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
