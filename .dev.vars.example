@@ -1,2 +1,3 @@
-# Skopiuj do .dev.vars i wstaw klucz lokalnie.
+# Skopiuj do .dev.vars i wstaw klucze lokalnie.
 OPENAI_API_KEY=replace-with-your-openai-api-key
+ASTRA_API_TOKEN=replace-with-a-long-random-token
